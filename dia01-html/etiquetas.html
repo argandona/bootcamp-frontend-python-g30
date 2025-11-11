@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul type="square">
+        <li>  <u>hola1</u></li>
+        <li>hola 3</li>
+        <li>hola 4</li>
+        <li>hola 5</li>
+    </ul>
+
+    <ol>
+        <li>lista ordenada 1</li>
+        <li>lista ordenada 2</li>
+        <li>lista ordenada 3</li>
+        <li>lista ordenada 4</li>
+    </ol>
+
+    <p>
+        <a href="https://yotube.com"> enlace a yotube</a>
+         <a href="https://yotube.com" target="_blank"> enlace a yotube</a>
+    </p>
+</body>
+</html>
+
+// SCRIPT PARA IDENTIFICAR ETIQUETAS SEMÁNTICAS Y NO SEMÁNTICAS
+(function() {
+  // Etiquetas semánticas de HTML5
+  const etiquetasSemanticas = [
+    'header', 'nav', 'main', 'article', 'section', 
+    'aside', 'footer', 'figure', 'figcaption', 'time',
+    'mark', 'details', 'summary', 'dialog'
+  ];
+   
+  // Etiquetas no semánticas comunes
+  const etiquetasNoSemanticas = [
+    'div', 'span'
+  ];
+   
+  // Objeto para almacenar resultados
+  const resultados = {
+    semanticas: {},
+    noSemanticas: {},
+    total: 0
+  };
+   
+  // Buscar etiquetas semánticas
+  console.log('%c🟢 ETIQUETAS SEMÁNTICAS ENCONTRADAS:', 'color: green; font-size: 16px; font-weight: bold;');
+  etiquetasSemanticas.forEach(tag => {
+    const elementos = document.getElementsByTagName(tag);
+    if (elementos.length > 0) {
+      resultados.semanticas[tag] = elementos.length;
+      console.log(%c<${tag}>: ${elementos.length}, 'color: green; font-weight: bold;');
+      resultados.total += elementos.length;
+    }
+  });
+   
+  console.log(' ');
+   
+  // Buscar etiquetas no semánticas
+  console.log('%c🔴 ETIQUETAS NO SEMÁNTICAS ENCONTRADAS:', 'color: red; font-size: 16px; font-weight: bold;');
+  etiquetasNoSemanticas.forEach(tag => {
+    const elementos = document.getElementsByTagName(tag);
+    if (elementos.length > 0) {
+      resultados.noSemanticas[tag] = elementos.length;
+      console.log(%c<${tag}>: ${elementos.length}, 'color: red; font-weight: bold;');
+      resultados.total += elementos.length;
+    }
+  });
+   
+  console.log(' ');
+   
+  // Resumen
+  console.log('%c📊 RESUMEN:', 'color: blue; font-size: 16px; font-weight: bold;');
+  console.log(Total de etiquetas semánticas: ${Object.values(resultados.semanticas).reduce((a, b) => a + b, 0)});
+  console.log(Total de etiquetas no semánticas: ${Object.values(resultados.noSemanticas).reduce((a, b) => a + b, 0)});
+  console.log(Total general: ${resultados.total});
+   
+  // Calcular porcentaje semántico
+  const totalSemanticas = Object.values(resultados.semanticas).reduce((a, b) => a + b, 0);
+  const porcentaje = ((totalSemanticas / resultados.total) * 100).toFixed(2);
+  console.log(%c✨ Nivel de semántica: ${porcentaje}%, 'color: purple; font-size: 14px; font-weight: bold;');
+   
+  // Retornar objeto con resultados
+  return resultados;
+})();
