@@ -16,3 +16,6 @@ git add -A : para guardar cuando estas muy dentro en las carpetas
 
 git push -u origin main  : guardar en el respositorio
 git push  :  para seguir guardando en el repositorio
+
+*git pull origin main
+*git pull : para obtener informacion del repositorio
